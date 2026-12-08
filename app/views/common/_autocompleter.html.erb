@@ -41,7 +41,11 @@
         <%# Populated via javascript from the JSON above %>
       </ul>
 
-      <input type="text" data-role="autocompleter-input" autocomplete="off" class="form-control"
-             placeholder="<%= placeholder_text %>">
+      <% if %i[scientific_topics operations].include?(field_name.to_sym) %>
+        <p class="help-block">Type in Keywords above. Terms classified as <%= field_name.to_s.humanize.downcase %> will appear here.</p>
+      <% else %>
+        <input type="text" data-role="autocompleter-input" autocomplete="off" class="form-control"
+               placeholder="<%= placeholder_text %>">
+      <% end %>
   <% end %>
 </div>

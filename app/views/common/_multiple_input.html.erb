@@ -36,6 +36,30 @@ render :partial => 'common/multiple_input', :locals => {:field_name => 'keywords
 
   <%= content_tag(:p, hint, class: 'help-block') if hint %>
 
+  <% if field_name.to_sym == :keywords %>
+    <% content_for :extra_head do %>
+      <%= stylesheet_link_tag 'terminology-service-suite-js', 'data-turbolinks-track': 'reload' %>
+      <meta name="turbolinks-visit-control" content="reload">
+    <% end %>
+    <%= content_tag(:div, data: { role: 'keyword-input', prefix: form_field_name,
+                                 widget_url: asset_path('index.iife.js') }) do %>
+      <%= hidden_field_tag "#{form_field_name}[]", '' %>
+      <div data-role="keyword-widget"></div>
+      <ul class="list-inline" data-role="keyword-list">
+        <% existing.reject(&:blank?).each do |keyword| %>
+          <li>
+            <%= hidden_field_tag "#{form_field_name}[]", keyword %>
+            <%= keyword %>
+            <a href="#" class="delete-list-item btn btn-icon" aria-label="Remove keyword">
+              <i class="icon cross-icon icon-sm icon-greyscale"></i>
+            </a>
+          </li>
+        <% end %>
+      </ul>
+      <p class="help-block" data-role="keyword-status" role="status" tabindex="-1"></p>
+      <%= f.error field_name.to_sym %>
+    <% end %>
+  <% else %>
   <%= content_tag(:div, data: { role: 'multi-input', prefix: form_field_name, 'suggestions-url': suggestions_url }) do %>
     <%# This blank association is needed to trigger the delete when all associations are removed %>
     <input type="hidden" name="<%= form_field_name -%>[]" value=""/>
@@ -50,5 +74,6 @@ render :partial => 'common/multiple_input', :locals => {:field_name => 'keywords
     </div>
 
     <%= f.error field_name.to_sym %>
+  <% end %>
   <% end %>
 </div>

@@ -29,15 +29,19 @@
   <%= f.multi_input :resource_type, label: 'Resource types', errors: @material.errors[:resource_type],
                     title: t('materials.hints.resource_type'), visibility_toggle: TeSS::Config.feature['materials_disabled'] %>
 
+  <!-- Field: Keywords -->
+  <%= f.multi_input :keywords, title: t('materials.hints.keywords'), visibility_toggle: TeSS::Config.feature['materials_disabled'] %>
+
   <!-- Field: Scientific Topics -->
   <%= f.autocompleter :scientific_topics, url: edam_topics_path, template: 'autocompleter/term',
                       id_field: :uri, label_field: :preferred_label,
                       visibility_toggle: TeSS::Config.feature['materials_disabled'] %>
 
-  <hr>
+  <!-- Operations: check disabled -->
+  <%= f.autocompleter :operations, url: edam_operations_path, template: 'autocompleter/term',
+                      id_field: :uri, label_field: :preferred_label, visibility_toggle: TeSS::Config.feature['disabled'] %>
 
-  <!-- Field: Keywords -->
-  <%= f.multi_input :keywords, title: t('materials.hints.keywords'), visibility_toggle: TeSS::Config.feature['materials_disabled'] %>
+  <hr>
 
   <!-- Field: Licence -->
   <%= f.input :licence, collection: licence_options_for_select, as: :grouped_select, group_method: :last, group_label_method: :first,
@@ -139,10 +143,6 @@
                       group_by: 'group',
                       transform_function: 'events'
   %>
-
-  <!-- Operations: check disabled -->
-  <%= f.autocompleter :operations, url: edam_operations_path, template: 'autocompleter/term',
-                      id_field: :uri, label_field: :preferred_label, visibility_toggle: TeSS::Config.feature['disabled'] %>
 
   <!-- Field: External Resources -->
   <div class="form-group" id="external-resources">

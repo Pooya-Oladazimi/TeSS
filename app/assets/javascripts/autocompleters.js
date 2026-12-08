@@ -91,6 +91,8 @@ var Autocompleters = {
             }
         }
 
+        if (!inputElement.length) return;
+
         inputElement.autocomplete({
             serviceUrl: opts.url,
             dataType: "json",

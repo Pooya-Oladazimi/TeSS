@@ -97,6 +97,18 @@
   <%= f.multi_input :keywords, errors: @event.errors[:keywords],
                     title: t('events.hints.keywords') %>
 
+  <!-- Field: Topics -->
+  <% if !TeSS::Config.feature['disabled'].include? 'topics' %>
+    <%= f.autocompleter :scientific_topics, url: edam_topics_path, template: 'autocompleter/term',
+                        id_field: :uri, label_field: :preferred_label, input_html: { title: t('events.hints.topics') } %>
+  <% end %>
+
+  <!-- Operations: check disabled -->
+  <% if !TeSS::Config.feature['disabled'].include? 'operations' %>
+    <%= f.autocompleter :operations, url: edam_operations_path, template: 'autocompleter/term',
+                        id_field: :uri, label_field: :preferred_label %>
+  <% end %>
+
   <!-- Field: Fields -->
   <% if !TeSS::Config.feature['disabled'].include? 'ardc_fields_of_research' %>
     <%= render partial: 'common/ardc_vocab_tree',
@@ -117,18 +129,6 @@
                   title: t('events.hints.targets') %>
   <% else %>
     <%= f.multi_input :target_audience, errors: @event.errors[:target_audience], title: t('events.hints.targets') %>
-  <% end %>
-
-  <!-- Field: Topics -->
-  <% if !TeSS::Config.feature['disabled'].include? 'topics' %>
-    <%= f.autocompleter :scientific_topics, url: edam_topics_path, template: 'autocompleter/term',
-                        id_field: :uri, label_field: :preferred_label, input_html: { title: t('events.hints.topics') } %>
-  <% end %>
-
-  <!-- Operations: check disabled -->
-  <% if !TeSS::Config.feature['disabled'].include? 'operations' %>
-    <%= f.autocompleter :operations, url: edam_operations_path, template: 'autocompleter/term',
-                        id_field: :uri, label_field: :preferred_label %>
   <% end %>
 
   <!-- Field: Capacity -->
